@@ -1,0 +1,16 @@
+Package: EinesGBIC
+Type: Package
+Title: Eines basiques pels informes
+Version: 0.1.0
+Author: Ramon Barbarà i Folch
+Maintainer: Ramon Barbarà i Folch <ramon.barbara@ctfc.cat>
+Description: Funcions per obtenir diferents tipologies de mapes raster,    per obtenir la capa vectorial de SIGPAC o DUN d'una zona concreta,    per extreure arees i contorns d'un kerenell autocorrelacionat.
+License: What license is it under?
+Encoding: UTF-8
+LazyData: true
+Imports: tidyverse,
+          terra,
+          tidyterra,
+          maptiles,
+          ctmm
+
