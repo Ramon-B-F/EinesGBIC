@@ -1,5 +1,5 @@
 
-obtmapabase <- function(Capa, ExtMarge=1.5, Prop= c("1:1","4:3","3:2","16:9" ),Mapa=c("Sat","Urb","Pol","Hib")){
+obtmapabase <- function(Capa, ExtMarge=1.5, Prop= c("1:1","4:3","3:2","16:9" ),Mapa=c("Sat","Urb","Pol","Hib","Sim")){
 
 
   #' @title  Obtenir Mapa Base
@@ -17,13 +17,19 @@ obtmapabase <- function(Capa, ExtMarge=1.5, Prop= c("1:1","4:3","3:2","16:9" ),M
 
   #Creem el servidor hibrid
 
-  icgc <- maptiles::create_provider( name = "icgc_orto_hibrida",
+  hibrid <- maptiles::create_provider( name = "icgc_orto_hibrida",
                            url ="https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto-hibrida/MON3857NW/{z}/{x}/{y}.png",
                            citation  = "Institut Cartogràfic i Geològic de Catalunya" )
+  #Creem el servidor simlplificada
+  simplificada <- maptiles::create_provider(name = "Capa mapa base simplificada rasteritzada",
+                                    url <- "https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/simplificat/{z}/{x}/{y}.png",
+                                    citation = "Institut Cartogràfic i Geològic de Catalunya")
+
 
 
   proveidors <- list(
-    Hib = icgc,  # El proveïdor personalitzat icgc
+    Hib = hibrid,  # El proveïdor personalitzat icgc
+    Sim = simplificada,
     Urb = "OpenStreetMap",
     Pol = "CartoDB.Positron",
     Sat = "Esri.WorldImagery"
