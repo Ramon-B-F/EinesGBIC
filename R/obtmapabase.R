@@ -95,7 +95,7 @@ obtmapabase <- function(Capa, ExtMarge=1.5, Prop= c("1:1","4:3","3:2","16:9" ),M
                                marge >= 35000 & marge < 75000 ~ 13,
                                marge >= 75000 & marge < 125000 ~ 12,
                                marge >= 125000 & marge < 250000 ~ 11,
-                               T~5),
+                               T~5)-ifelse(Mapa %in% c("Hib","Sim"),1,0),
                            crop = T
   )
 
