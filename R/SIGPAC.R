@@ -11,7 +11,7 @@ SIGPAC <-  function(referencia,marge=1.2,any=year(Sys.time())-1){
 
   #?
 
-
+  referencia <- project(referencia,"EPSG:25831")
   bb <- (terra::ext(referencia) * marge )
   bbox <- paste(
     format( bb$xmin,scientific=F),format(bb$ymin,scientific=F),
